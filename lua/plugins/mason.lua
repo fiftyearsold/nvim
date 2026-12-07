@@ -1,0 +1,37 @@
+--~/.config/nvim/lua/plugins/mason.lua
+
+return {
+  -- mason itself: installs and manages external tools
+  {
+    "mason-org/mason.nvim",
+    cmd = "Mason",
+    build = ":MasonUpdate",
+    opts = {},
+  },
+
+  -- bridge between mason and vim.lsp.enable
+  {
+    "mason-org/mason-lspconfig.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    dependencies = {
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    opts = {
+      -- servers to install; add more here when you pick up new languages
+      ensure_installed = { "lua_ls" },
+      -- automatically call vim.lsp.enable() for installed servers
+      automatic_enable = true,
+    },
+  },
+
+  -- install non-LSP tools (formatters, linters)
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    event = "VeryLazy",
+    dependencies = { "mason-org/mason.nvim" },
+    opts = {
+      ensure_installed = { "stylua" },
+    },
+  },
+}

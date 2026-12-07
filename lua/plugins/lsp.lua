@@ -1,0 +1,48 @@
+--~/.config/nvim/lua/plugins/lsp.lua
+
+return {
+  "neovim/nvim-lspconfig", -- ships default configs for each server
+  event = { "BufReadPre", "BufNewFile" },
+  dependencies = { "saghen/blink.cmp" },
+  config = function()
+    -- let every server know about the completion capabilities of blink.cmp
+    vim.lsp.config("*", {
+      capabilities = require("blink.cmp").get_lsp_capabilities(),
+    })
+
+    -- Lua: teach lua_ls about the Neovim runtime so `vim` is not reported as undefined
+    vim.lsp.config("lua_ls", {
+      settings = {
+        Lua = {
+          runtime = { version = "LuaJIT" },
+          diagnostics = { globals = { "vim" } },
+          workspace = {
+            checkThirdParty = false,
+            library = { vim.env.VIMRUNTIME },
+          },
+          telemetry = { enable = false },
+        },
+      },
+    })
+
+    -- diagnostics display
+    vim.diagnostic.config({
+      virtual_text = true,
+      severity_sort = true,
+      float = { border = "rounded" },
+    })
+
+    -- buffer-local keymaps, only created when a server attaches
+    vim.api.nvim_create_autocmd("LspAttach", {
+      group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
+      callback = function(args)
+        local function map(keys, func, desc)
+          vim.keymap.set("n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
+        end
+        map("gd", vim.lsp.buf.definition, "Go to definition")
+        map("gD", vim.lsp.buf.declaration, "Go to declaration")
+        map("<leader>e", vim.diagnostic.open_float, "Show diagnostics")
+      end,
+    })
+  end,
+}
