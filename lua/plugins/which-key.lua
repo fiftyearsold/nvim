@@ -5,11 +5,15 @@ return {
   event = "VeryLazy", -- start after the UI is ready, keeps startup fast
   opts = {
     spec = {
-      -- group names shown in the which-key popup
+      -- groups
       { "<leader>f", group = "Find" },
       { "<leader>c", group = "Code" },
       { "<leader>h", group = "Git hunks" },
       { "gs", group = "Surround" },
+
+      -- single keymaps: only set the icon, descriptions come from keymaps.lua
+      { "<leader>|", icon = { icon = "\u{f0bd}", color = "blue" } }, -- vertical split
+      { "<leader>-", icon = { icon = "\u{f0c9}", color = "blue" } }, -- horizontal split
     },
   },
   keys = {
