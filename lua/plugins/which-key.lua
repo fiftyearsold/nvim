@@ -9,6 +9,7 @@ return {
       { "<leader>f", group = "Find" },
       { "<leader>c", group = "Code" },
       { "<leader>h", group = "Git hunks" },
+      { "<leader>n", group = "Noice", icon = { icon = "\u{f0f3}", color = "yellow" } },
       { "gs", group = "Surround" },
 
       -- single keymaps: only set the icon, descriptions come from keymaps.lua
