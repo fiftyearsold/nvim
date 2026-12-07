@@ -15,7 +15,7 @@ return {
     },
     cmdline = {
       enabled = true,
-      keymap = { preset = "cmdline" }, -- Tab to select, Right/Left to accept
+      keymap = { preset = "enter" }, -- Tab to select, Right/Left to accept
       completion = { menu = { auto_show = true } }, -- show the menu while typing
     },
   },
