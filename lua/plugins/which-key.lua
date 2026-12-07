@@ -1,4 +1,4 @@
---~/.config/nvim/lua/plugins/which-key.lua
+-- ~/.config/nvim/lua/plugins/which-key.lua
 
 return {
   "folke/which-key.nvim",
@@ -9,6 +9,7 @@ return {
       { "<leader>f", group = "Find" },
       { "<leader>c", group = "Code" },
       { "<leader>h", group = "Git hunks" },
+      { "gs", group = "Surround" },
     },
   },
   keys = {
