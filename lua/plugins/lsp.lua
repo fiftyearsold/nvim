@@ -25,6 +25,13 @@ return {
       },
     })
 
+    -- Python: ruff handles lint and formatting; turn off its hover so it does not clash with pyright
+    vim.lsp.config("ruff", {
+      on_attach = function(client)
+        client.server_capabilities.hoverProvider = false
+      end,
+    })
+
     -- diagnostics display
     vim.diagnostic.config({
       virtual_text = true,

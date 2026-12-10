@@ -19,7 +19,7 @@ return {
     },
     opts = {
       -- servers to install; add more here when you pick up new languages
-      ensure_installed = { "lua_ls" },
+      ensure_installed = { "lua_ls", "pyright", "ruff" },
       -- automatically call vim.lsp.enable() for installed servers
       automatic_enable = true,
     },
