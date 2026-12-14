@@ -28,7 +28,7 @@ return {
       modified_icon = "●", -- same dot as the lualine filename
       show_close_icon = false, -- no global close button on the right
       show_buffer_close_icons = false, -- no per-tab close button
-      separator_style = "thin",
+      separator_style = { "", "" }, -- no separator between tabs
       always_show_bufferline = false, -- hide the bar when only one buffer is open
     },
   },
