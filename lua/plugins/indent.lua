@@ -1,5 +1,3 @@
--- ~/.config/nvim/lua/plugins/indent.lua
-
 return {
   "lukas-reineke/indent-blankline.nvim",
   main = "ibl", -- the module name differs from the plugin name

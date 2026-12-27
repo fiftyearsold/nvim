@@ -1,5 +1,3 @@
--- ~/.config/nvim/lua/plugins/mini.lua
-
 return {
   -- auto close brackets and quotes
   {

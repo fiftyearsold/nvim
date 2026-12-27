@@ -1,5 +1,3 @@
---~/.config/nvim/lua/plugins/lsp.lua
-
 return {
   "neovim/nvim-lspconfig", -- ships default configs for each server
   event = { "BufReadPre", "BufNewFile" },

@@ -1,5 +1,3 @@
--- ~/.config/nvim/lua/plugins/oil.lua
-
 return {
   "stevearc/oil.nvim",
   lazy = false, -- recommended by the author: lazy loading can break opening a directory directly
@@ -10,7 +8,7 @@ return {
   opts = {
     default_file_explorer = true,
     columns = { "icon" },
-    delete_to_trash = false,
+    delete_to_trash = true,
     skip_confirm_for_simple_edits = true,
     view_options = {
       show_hidden = true,

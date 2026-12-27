@@ -1,5 +1,3 @@
---~/.config/nvim/lua/plugins/mason.lua
-
 return {
   -- mason itself: installs and manages external tools
   {

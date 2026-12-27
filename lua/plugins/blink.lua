@@ -1,5 +1,3 @@
---~/.config/nvim/lua/plugins/blink.lua
-
 return {
   "saghen/blink.cmp",
   version = "1.*", -- use a release tag so the prebuilt fuzzy-matching binary is downloaded

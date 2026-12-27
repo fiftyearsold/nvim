@@ -1,21 +1,24 @@
---~/.config/nvim/lua/plugins/treesitter.lua
+local indent = { lua = true, json = true }
 
 return {
   "nvim-treesitter/nvim-treesitter",
   branch = "main",
   lazy = false, -- the plugin does not support lazy-loading
-  build = ":TSUpdate",
+  build = {
+    ":TSUpdate",
+    ":TSInstall lua vim vimdoc query bash markdown markdown_inline python json",
+  },
   config = function()
-    -- parsers to install, add more languages you use
-    local parsers = { "lua", "vim", "vimdoc", "query", "bash", "markdown", "markdown_inline", "python", "json" }
-    require("nvim-treesitter").install(parsers)
-
-    -- enable highlighting and indentation when a matching filetype is opened
     vim.api.nvim_create_autocmd("FileType", {
-      desc = "Start treesitter highlight and indent",
+      desc = "Enable Tree-sitter highlighting and selected indentation rules",
       callback = function(args)
+        if require("config.buffer").is_large(args.buf) then
+          -- Built-in ftplugins can start highlighting before this callback.
+          vim.treesitter.stop(args.buf)
+          return
+        end
         local ok = pcall(vim.treesitter.start, args.buf)
-        if ok then
+        if ok and indent[args.match] then
           vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end
       end,
