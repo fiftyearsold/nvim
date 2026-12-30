@@ -6,7 +6,7 @@ return {
   lazy = false, -- the plugin does not support lazy-loading
   build = {
     ":TSUpdate",
-    ":TSInstall lua vim vimdoc query bash markdown markdown_inline python json",
+    ":TSInstall lua vim vimdoc query bash markdown markdown_inline python json yaml",
   },
   config = function()
     vim.api.nvim_create_autocmd("FileType", {

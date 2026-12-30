@@ -1,3 +1,10 @@
+-- Follow the order shown in the bar. Unlisted buffers such as Oil are not in it.
+local function cycle(bufferline_cmd, native_cmd)
+  return function()
+    vim.cmd(vim.bo.buflisted and bufferline_cmd or native_cmd)
+  end
+end
+
 return {
   "akinsho/bufferline.nvim",
   version = "*",
@@ -7,8 +14,16 @@ return {
     local keys = {
       { "<leader>bp", "<cmd>BufferLineTogglePin<cr>", desc = "Pin buffer" },
       { "<leader>bo", "<cmd>BufferLineCloseOthers<cr>", desc = "Close other buffers" },
-      { "<leader>bd", "<cmd>bdelete<cr>", desc = "Close buffer" },
+      {
+        "<leader>bd",
+        function()
+          require("config.buffer").close()
+        end,
+        desc = "Close buffer",
+      },
       { "<leader>bb", "<cmd>BufferLinePick<cr>", desc = "Pick buffer" },
+      { "<S-h>", cycle("BufferLineCyclePrev", "bprevious"), desc = "Previous buffer" },
+      { "<S-l>", cycle("BufferLineCycleNext", "bnext"), desc = "Next buffer" },
     }
     -- <leader>1..9: jump to the Nth buffer in the bar
     for i = 1, 9 do

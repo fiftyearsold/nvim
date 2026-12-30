@@ -1,6 +1,6 @@
 return {
   "nvim-telescope/telescope.nvim",
-  branch = "0.1.x",
+  version = "*", -- latest stable tag; the 0.1.x branch breaks with nvim-treesitter main
   dependencies = { "nvim-lua/plenary.nvim" },
   cmd = "Telescope", -- also lazy-load when the command is used directly
   keys = {

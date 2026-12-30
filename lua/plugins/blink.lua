@@ -13,7 +13,13 @@ return {
     },
     cmdline = {
       enabled = true,
-      keymap = { preset = "enter" }, -- Tab to select, Right/Left to accept
+      -- Tab/S-Tab: select, Enter: run the command line as shown
+      keymap = {
+        preset = "cmdline",
+        -- keep the arrow keys for moving the cursor while the menu is open
+        ["<Left>"] = false,
+        ["<Right>"] = false,
+      },
       completion = { menu = { auto_show = true } }, -- show the menu while typing
     },
   },

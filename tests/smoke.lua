@@ -39,6 +39,24 @@ local function check()
   assert(vim.fn.maparg(" rp", "n", false, true).buffer == 1, "Python shortcut missing")
   assert(save("x=1") == "x = 1", "Ruff and buffer toggle isolation")
   assert(not vim.bo.indentexpr:find("nvim%-treesitter"), "Python should use native indentation")
+
+  local preview = vim.api.nvim_create_buf(false, true)
+  require("telescope.previewers.utils").highlighter(preview, "lua", { preview = { treesitter = true } })
+  assert(vim.treesitter.highlighter.active[preview], "Telescope preview highlighting")
+  assert(require("blink.cmp.config").cmdline.keymap.preset == "cmdline", "Enter should run the typed command")
+
+  vim.cmd.split()
+  local windows = #vim.api.nvim_tabpage_list_wins(0)
+  local closing = vim.api.nvim_get_current_buf()
+  vim.api.nvim_buf_set_lines(closing, 0, -1, false, { "unsaved" })
+  press("bd")
+  assert(vim.api.nvim_get_current_buf() == closing and vim.bo.modified, "Unsaved buffer should stay open")
+  vim.bo.modified = false
+  press("bd")
+  assert(not vim.bo[closing].buflisted, "Buffer should be closed")
+  assert(#vim.api.nvim_tabpage_list_wins(0) == windows, "Closing a buffer should keep its windows")
+  vim.cmd.only()
+
   open("json", 2)
   open("yaml", 2)
 

@@ -15,7 +15,7 @@ return {
   config = function(_, opts)
     -- make the current scope line stand out, and keep other lines dim
     vim.api.nvim_set_hl(0, "IblIndent", { fg = "#44475a" }) -- Dracula "current line" gray
-    vim.api.nvim_set_hl(0, "IblScope", { fg = "#ff79c6" }) -- Dracula purple
+    vim.api.nvim_set_hl(0, "IblScope", { fg = "#ff79c6" }) -- Dracula pink
     require("ibl").setup(opts)
   end,
 }
