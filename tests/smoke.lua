@@ -53,7 +53,7 @@ end
 
 local ok, err = xpcall(check, debug.traceback)
 if not ok then
-  vim.api.nvim_err_writeln(err)
+  vim.api.nvim_echo({ { tostring(err) } }, true, { err = true })
   vim.cmd.cquit(1)
 end
 print("Neovim smoke test passed")

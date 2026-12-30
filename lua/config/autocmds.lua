@@ -1,4 +1,5 @@
-local highlight_yank = vim.hl.hl_op or vim.hl.on_yank
+-- Neovim 0.12 exposes the yank highlighter under its old name.
+local highlight_yank = vim.hl.hl_op or rawget(vim.hl, "on_yank")
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight yanked text",
