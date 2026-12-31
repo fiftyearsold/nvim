@@ -5,6 +5,9 @@ local function check()
   assert(vim.v.errmsg == "", vim.v.errmsg)
   assert(vim.g.mapleader == " " and vim.g.maplocalleader == "\\", "Unexpected leader keys")
   vim.opt.undofile = false
+  -- This file runs before VimEnter, when the installer must already be waiting for it.
+  assert(vim.v.vim_did_enter == 0, "Run this test with +luafile on the command line")
+  assert(vim.fn.exists("#mti_start#VimEnter") == 1, "Mason tools are not checked on startup")
   for _, pattern in ipairs({ "init.lua", "lua/**/*.lua", "after/**/*.lua" }) do
     for _, path in ipairs(vim.fn.glob(pattern, false, true)) do
       assert(loadfile(path))
@@ -56,6 +59,22 @@ local function check()
   assert(not vim.bo[closing].buflisted, "Buffer should be closed")
   assert(#vim.api.nvim_tabpage_list_wins(0) == windows, "Closing a buffer should keep its windows")
   vim.cmd.only()
+
+  -- The unsaved buffer comes first, so it has been handled once the clean one is closed.
+  open("lua", 2)
+  local unsaved = vim.api.nvim_get_current_buf()
+  vim.api.nvim_buf_set_lines(unsaved, 0, -1, false, { "unsaved" })
+  open("lua", 2)
+  local clean = vim.api.nvim_get_current_buf()
+  open("lua", 2)
+  vim.api.nvim_eval_statusline(vim.o.tabline, { use_tabline = true }) -- bufferline lists buffers when drawn
+  press("bo")
+  local closed = vim.wait(1000, function()
+    return not vim.bo[clean].buflisted
+  end)
+  assert(closed, "Other buffers should be closed")
+  assert(vim.bo[unsaved].buflisted and vim.bo[unsaved].modified, "Unsaved buffers should survive closing others")
+  vim.bo[unsaved].modified = false
 
   open("json", 2)
   open("yaml", 2)

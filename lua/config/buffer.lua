@@ -6,15 +6,32 @@ function M.is_large(bufnr)
   return vim.api.nvim_buf_get_offset(bufnr, lines) > 1024 * 1024
 end
 
+-- Warn and return false when closing the buffer would lose work.
+local function can_close(buf)
+  local reason
+  if vim.bo[buf].modified then
+    reason = "it has unsaved changes"
+  elseif vim.bo[buf].buftype == "terminal" and vim.fn.jobwait({ vim.bo[buf].channel }, 0)[1] == -1 then
+    reason = "a program is still running in it"
+  else
+    return true
+  end
+  local name = vim.fn.fnamemodify(vim.fn.bufname(buf), ":t")
+  vim.notify(("Kept %s open: %s"):format(name ~= "" and name or "[No Name]", reason), vim.log.levels.WARN)
+  return false
+end
+
+-- Delete any buffer unless that would lose work.
+function M.delete(buf)
+  if can_close(buf) then
+    vim.cmd.bdelete(buf)
+  end
+end
+
 -- Close the current buffer but keep every window that shows it.
 function M.close()
   local buf = vim.api.nvim_get_current_buf()
-  if vim.bo[buf].modified then
-    vim.notify("Save or discard changes before closing this buffer", vim.log.levels.WARN)
-    return
-  end
-  if vim.bo[buf].buftype == "terminal" and vim.fn.jobwait({ vim.bo[buf].channel }, 0)[1] == -1 then
-    vim.notify("A program is still running in this terminal", vim.log.levels.WARN)
+  if not can_close(buf) then
     return
   end
 

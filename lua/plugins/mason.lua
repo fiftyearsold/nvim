@@ -26,7 +26,7 @@ return {
   -- install non-LSP tools (formatters, linters)
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
-    event = "VeryLazy",
+    lazy = false, -- it checks for missing tools on VimEnter, which fires before VeryLazy
     dependencies = { "mason-org/mason.nvim" },
     opts = {
       ensure_installed = { "stylua" },
