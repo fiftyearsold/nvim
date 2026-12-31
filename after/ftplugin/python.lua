@@ -40,6 +40,9 @@ local function run_python()
   local win = -1
   if previous and api.nvim_buf_is_valid(previous) then
     if vim.fn.jobwait({ vim.bo[previous].channel }, 0)[1] == -1 then
+      if vim.fn.bufwinid(previous) == -1 then
+        api.nvim_open_win(previous, false, { split = "below" })
+      end
       vim.notify("A Python script is still running in this tab", vim.log.levels.WARN)
       return
     end
@@ -55,16 +58,35 @@ local function run_python()
     api.nvim_win_set_buf(win, buf)
   end
 
+  local function on_exit(_, code)
+    if not api.nvim_buf_is_loaded(buf) then
+      return
+    end
+    if #vim.fn.win_findbuf(buf) > 0 then
+      vim.bo[buf].bufhidden = "wipe" -- keep the output until its window is closed
+    else
+      api.nvim_buf_delete(buf, { force = true })
+      vim.notify("Background Python script finished with exit code " .. code)
+    end
+  end
+
   local job = api.nvim_win_call(win, function()
-    return vim.fn.jobstart({ python, file }, { term = true, cwd = cwd })
+    return vim.fn.jobstart({ python, file }, { term = true, cwd = cwd, on_exit = on_exit })
   end)
   if job <= 0 then
     api.nvim_buf_delete(buf, { force = true })
     vim.notify("Failed to start " .. python, vim.log.levels.ERROR)
     return
   end
-  vim.bo[buf].bufhidden = "wipe"
   vim.t.python_terminal = buf
+
+  -- Closing the window hides a running script instead of killing it.
+  api.nvim_create_autocmd("BufHidden", {
+    buffer = buf,
+    callback = function()
+      vim.notify("The Python script keeps running, run it again to show its terminal")
+    end,
+  })
 end
 
 vim.keymap.set("n", "<leader>rp", run_python, { buffer = true, desc = "Run Python file" })

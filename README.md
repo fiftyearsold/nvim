@@ -35,7 +35,7 @@ nvim
 
 - Lua 和 Python 在外部格式化工具不可用时回退到 LSP。全局和当前缓冲区的保存格式化开关默认都开启，关闭任意一个即可暂停，手动格式化仍可用。
 - 超过 1 MiB 的缓冲区在识别文件类型时停用 Tree-sitter 高亮，保存时跳过自动格式化。Tree-sitter 缩进仅用于 Lua 和 JSON，Python 沿用原生缩进。
-- `空格 rp` 仅在 Python 缓冲区生效。先保存文件，再以当前工作目录运行脚本，焦点留在源码窗口。每个标签页复用一个下方终端，上次运行未结束时会提示。需要交互时切到终端按 `i`。
+- `空格 rp` 仅在 Python 缓冲区生效。先保存文件，再以当前工作目录运行脚本，焦点留在源码窗口。每个标签页复用一个下方终端，上次运行未结束时会提示。运行中关闭终端窗口，脚本会在后台继续，再按 `空格 rp` 重新显示，退出 Neovim 则直接终止脚本。需要交互时切到终端按 `i`，按 `Ctrl+c` 中断脚本。
 - 解释器从脚本目录逐级向上查找，到 Git 仓库根目录为止。同一层优先选 `.venv/bin/python`，其次是 `venv/bin/python`，再回退到已激活环境的 `$VIRTUAL_ENV/bin/python` 和系统 `python3`。只在可信项目中运行脚本。
 - 命令行补全菜单自动弹出，按 `Tab` / `Shift+Tab` 选择，按 `Enter` 执行命令行中当前显示的内容。
 - `空格 bd`、`空格 bo` 和右键点击标签会保留有未保存修改或程序仍在运行的缓冲区，并给出提示。
@@ -57,6 +57,7 @@ nvim
 | `SPC ff` / `SPC fg` / `SPC fb` | 查找文件 / 全文搜索 / 查找缓冲区 |
 | `SPC fr` / `SPC fh` | 最近文件 / 帮助标签 |
 | `gd` / `gD` / `SPC e` | 跳转到定义 / 声明 / 查看诊断详情，需 LSP 已连接 |
+| `K` / 插入模式 `Ctrl+s` | 查看悬停文档 / 函数签名，需 LSP 已连接 |
 | `SPC cf` | 手动格式化文件或可视模式选区 |
 | `SPC uf` / `SPC uF` | 切换全局 / 当前缓冲区的保存格式化 |
 | `SPC rp` | 保存并运行当前 Python 脚本 |
@@ -72,7 +73,7 @@ nvim
 - 新增语言时，在 `mason.lua` 中指定工具和语言服务器，在 `lsp.lua` 中补充需要的设置。按需添加 Tree-sitter 解析器，并在 `conform.lua` 的 `formatters` 表中登记需要保存格式化的语言。
 - `lua/config/autocmds.lua` 管理缩进宽度，`lua/config/buffer.lua` 管理大文件阈值。仓库 Lua 代码遵循 `stylua.toml`。
 
-安装完成后，在仓库根目录运行以下检查。测试在临时文件中验证配置加载、Lua 语法、缩进、快捷键、格式化、缓冲区关闭和大文件处理。
+安装完成后，在仓库根目录运行以下检查。测试在临时文件中验证配置加载、Lua 语法、缩进、快捷键、格式化、Python 运行、缓冲区关闭和大文件处理。
 
 ```sh
 PATH="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/mason/bin:$PATH" stylua --check init.lua lua after tests

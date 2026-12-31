@@ -9,7 +9,6 @@ return {
     presets = {
       command_palette = true, -- put the completion menu right under the cmdline popup
       long_message_to_split = true, -- send long messages to a split instead of "Press ENTER"
-      lsp_doc_border = true, -- rounded border for hover and signature windows
     },
     -- keep it minimal: leave LSP hover, signature and progress to Neovim itself
     lsp = {

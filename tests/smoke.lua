@@ -43,6 +43,20 @@ local function check()
   assert(save("x=1") == "x = 1", "Ruff and buffer toggle isolation")
   assert(not vim.bo.indentexpr:find("nvim%-treesitter"), "Python should use native indentation")
 
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, { "import time", "time.sleep(60)" })
+  press("rp")
+  local script = vim.t.python_terminal
+  vim.api.nvim_win_close(vim.fn.bufwinid(script), false)
+  local job = vim.bo[script].channel
+  assert(vim.fn.jobwait({ job }, 100)[1] == -1, "Closing the terminal window should not stop the script")
+  press("rp")
+  assert(vim.t.python_terminal == script and vim.fn.bufwinid(script) ~= -1, "Running script should be shown again")
+  vim.fn.jobstop(job)
+  vim.fn.jobwait({ job }, 5000)
+  vim.cmd.only()
+
+  assert(vim.lsp.is_enabled("lua_ls") and not vim.lsp.is_enabled("stylua"), "Enabled language servers")
+
   local preview = vim.api.nvim_create_buf(false, true)
   require("telescope.previewers.utils").highlighter(preview, "lua", { preview = { treesitter = true } })
   assert(vim.treesitter.highlighter.active[preview], "Telescope preview highlighting")

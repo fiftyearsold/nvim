@@ -18,8 +18,9 @@ return {
     opts = {
       -- servers to install; add more here when you pick up new languages
       ensure_installed = { "lua_ls", "pyright", "ruff" },
-      -- automatically call vim.lsp.enable() for installed servers
-      automatic_enable = true,
+      -- automatically call vim.lsp.enable() for installed servers;
+      -- stylua is only used as a formatter through conform.nvim
+      automatic_enable = { exclude = { "stylua" } },
     },
   },
 

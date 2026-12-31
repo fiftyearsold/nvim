@@ -41,12 +41,19 @@ return {
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
       callback = function(args)
-        local function map(keys, func, desc)
-          vim.keymap.set("n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
+        local function map(keys, func, desc, mode)
+          vim.keymap.set(mode or "n", keys, func, { buffer = args.buf, desc = "LSP: " .. desc })
         end
         map("gd", vim.lsp.buf.definition, "Go to definition")
         map("gD", vim.lsp.buf.declaration, "Go to declaration")
         map("<leader>e", vim.diagnostic.open_float, "Show diagnostics")
+        -- same keys as the Neovim defaults, with a rounded border
+        map("K", function()
+          vim.lsp.buf.hover({ border = "rounded" })
+        end, "Show documentation")
+        map("<C-s>", function()
+          vim.lsp.buf.signature_help({ border = "rounded" })
+        end, "Show signature", { "i", "s" })
       end,
     })
   end,
