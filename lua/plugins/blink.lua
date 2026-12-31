@@ -13,14 +13,18 @@ return {
     },
     cmdline = {
       enabled = true,
-      -- Tab/S-Tab: select, Enter: run the command line as shown
+      -- Tab/S-Tab: select, Enter: accept the selected item, or run the command when nothing is selected
       keymap = {
         preset = "cmdline",
+        ["<CR>"] = { "accept", "fallback" },
         -- keep the arrow keys for moving the cursor while the menu is open
         ["<Left>"] = false,
         ["<Right>"] = false,
       },
-      completion = { menu = { auto_show = true } }, -- show the menu while typing
+      completion = {
+        menu = { auto_show = true }, -- show the menu while typing
+        list = { selection = { preselect = false } }, -- otherwise Enter turns :w into :wall
+      },
     },
   },
 }

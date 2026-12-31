@@ -60,7 +60,9 @@ local function check()
   local preview = vim.api.nvim_create_buf(false, true)
   require("telescope.previewers.utils").highlighter(preview, "lua", { preview = { treesitter = true } })
   assert(vim.treesitter.highlighter.active[preview], "Telescope preview highlighting")
-  assert(require("blink.cmp.config").cmdline.keymap.preset == "cmdline", "Enter should run the typed command")
+  local cmdline = require("blink.cmp.config").cmdline
+  assert(cmdline.keymap["<CR>"][1] == "accept", "Enter should accept the selected command completion")
+  assert(not cmdline.completion.list.selection.preselect, "Enter should run the typed command when nothing is selected")
 
   vim.cmd.split()
   local windows = #vim.api.nvim_tabpage_list_wins(0)
