@@ -3,6 +3,7 @@
 *.swo
 *~
 *.log
+lazy-lock.json
 
 # Lua
 luac.out

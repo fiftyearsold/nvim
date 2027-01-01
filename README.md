@@ -18,11 +18,11 @@ git clone https://github.com/fiftyearsold/nvim.git ~/.config/nvim
 nvim
 ```
 
-1. 等待 lazy.nvim 完成安装，再执行 `:Lazy restore`，按 `lazy-lock.json` 恢复插件版本。
+1. 等待 lazy.nvim 安装插件并在本地生成 `lazy-lock.json`。
 2. 打开一个 Lua 或 Python 文件，执行 `:Mason` 查看 Lua Language Server、Pyright、Ruff 和 StyLua 的安装状态。
 3. Tree-sitter 在插件安装和更新时构建解析器。已有环境缺少解析器时，执行 `:Lazy build nvim-treesitter`。等后台任务结束后重启 Neovim。
 
-使用 `:Lazy update` 更新插件。测试通过后将锁文件变更一并提交。回退时先从 Git 取回目标版本的锁文件，再执行 `:Lazy restore`。锁文件仅记录插件版本，Mason 工具和系统依赖单独管理。
+使用 `:Lazy update` 更新插件。Git 忽略 `lazy-lock.json`，无需提交插件版本变更。新环境默认不会复现其他设备的插件版本。如需回退或迁移版本，请提前备份 `lazy-lock.json`，恢复时将备份放回配置根目录，再执行 `:Lazy restore`。Mason 工具和系统依赖单独管理。
 
 ## 编辑行为
 
